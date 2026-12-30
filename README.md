@@ -25,6 +25,7 @@
 - `赛前装机清单.md`：软件名 + 用途 + 官网地址（仅清单，不自动安装）。
 - `待人工处理清单.md`：超 300MB 跳过文档、加密需密码文档、解析异常/伪 PDF 文件、题型“待人工确认”统计等需人工复核项。
 - `未落地文件索引.md`：包内视频、安装包/镜像、嵌套压缩包的“文件名 + 大小 + 所在压缩包 + 包内路径”登记（本体未落地）。
+- `data_catalog/`：CSV/XLSX 本地数据表目录与压缩包内未落地 `.xls` 数据出处目录（供 `mcm-lit` 插件跨机器检索数据）。
 - `.gitignore`：排除规则。
 
 **仅保留在维护者本地、不推送到 GitHub：**
@@ -60,3 +61,8 @@
 - 队友首次获取：`git clone https://github.com/Absurdity15/mcm-2027.git`。
 - 日常检索：在 `index.md` 中按年份、题型或模型关键词（如“神经网络”“层次分析法”“微分方程”）搜索；对拿不准的论文先看 `待人工确认` 筛选结果。
 - 下载原文：复制该行 `来源压缩包` 与 `包内路径`，到第 1 节网盘分享对应位置下载即可。不要把解压后的论文原样 `git add -f` 进仓库。
+
+## 6. 数据目录 `data_catalog/`（配合 mcm-lit 插件检索数据）
+
+- `data_catalog/local_tables.csv`：已按规则解压到本地 `papers/` 的 7,872 个 CSV/XLSX 数据表目录（含 `rel_path`、来源压缩包、包内路径、大小、列名预览 `columns_preview` 等）。队友 clone 仓库后，凭 `source_archive` + `inner_path` 即可去网盘按单文件定点下载数据；维护者本机则可直接读取 `rel_path` 指向的本地文件。
+- `data_catalog/archive_tables_part1.csv`、`data_catalog/archive_tables_part2.csv`：原始压缩包内**未落地**的 `.xls` / `.dta` / `.sav` 数据文件目录（约 4.4 万条已清洗记录，含文件名、来源压缩包、包内路径与大小；已剔除 `__MACOSX` 资源叉垃圾条目）。供检索年鉴 Excel / Stata 数据时定位出处，不会把数据本体放进 git。
