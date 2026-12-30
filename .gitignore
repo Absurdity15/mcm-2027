@@ -1,0 +1,45 @@
+# 论文本体与本地工作副本不进 Git / GitHub（papers 按任务要求排除）
+papers/
+# 思路/笔记/数据说明保留在维护者本地，仓库分发其路径与概括清单
+notes/
+# 本地数据表目录清单与临时文件
+papers_数据表文件清单.csv
+*.part
+*.tmp
+__pycache__/
+*.pyc
+
+# 可执行程序排除
+*.exe
+*.EXE
+
+# 视频类扩展名排除
+*.mp4
+*.MP4
+*.avi
+*.AVI
+*.mkv
+*.MKV
+*.mov
+*.MOV
+*.wmv
+*.WMV
+*.flv
+*.FLV
+*.rmvb
+*.RMVB
+*.rm
+*.RM
+*.webm
+*.WEBM
+*.m4v
+*.M4V
+*.mpg
+*.MPG
+*.mpeg
+*.MPEG
+*.ts
+*.TS
+
+# 大于 20MB 的文件：Git 原生 .gitignore 不支持按体积匹配，
+# 已在本地提交与 GitHub 推送前逐文件检查并强制阻断任何 >20MB 文件入 Git（见 README）。
