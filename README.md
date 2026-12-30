@@ -64,5 +64,5 @@
 
 ## 6. 数据目录 `data_catalog/`（配合 mcm-lit 插件检索数据）
 
-- `data_catalog/local_tables.csv`：已按规则解压到本地 `papers/` 的 7,872 个 CSV/XLSX 数据表目录（含 `rel_path`、来源压缩包、包内路径、大小、列名预览 `columns_preview` 等）。队友 clone 仓库后，凭 `source_archive` + `inner_path` 即可去网盘按单文件定点下载数据；维护者本机则可直接读取 `rel_path` 指向的本地文件。
-- `data_catalog/archive_tables_part1.csv`、`data_catalog/archive_tables_part2.csv`：原始压缩包内**未落地**的 `.xls` / `.dta` / `.sav` 数据文件目录（约 4.4 万条已清洗记录，含文件名、来源压缩包、包内路径与大小；已剔除 `__MACOSX` 资源叉垃圾条目）。供检索年鉴 Excel / Stata 数据时定位出处，不会把数据本体放进 git。
+- `data_catalog/local_tables_part*.csv`：已按规则解压到本地 `papers/` 的 7,872 个 CSV/XLSX 数据表目录（含 `rel_path`、来源压缩包、包内路径、大小、列名预览 `columns_preview` 等）。队友 clone 仓库后，凭 `source_archive` + `inner_path` 即可去网盘按单文件定点下载数据；维护者本机则可直接读取 `rel_path` 指向的本地文件。
+- `data_catalog/archive_tables_part*.csv`：原始压缩包内**未落地**的 `.xls` / `.dta` / `.sav` 数据文件目录（约 4.4 万条已清洗记录，含文件名、来源压缩包、包内路径与大小；已剔除 `__MACOSX` 资源叉垃圾条目）。供检索年鉴 Excel / Stata 数据时定位出处，不会把数据本体放进 git。
